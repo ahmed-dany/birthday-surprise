@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#100812">
+<title>For my love ❤️</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#fff;background:#100812}
+.page{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:35px 22px;
+background:radial-gradient(circle at 50% 32%,#55263e,#24101e 44%,#100812 100%)}
+.page.show{display:flex;animation:fade .65s ease}.content{width:100%;max-width:540px;position:relative;z-index:3}
+.mini{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#e4a9bc}
+h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(60px,18vw,100px);line-height:.85;margin:20px 0}h2{font-size:clamp(36px,9vw,58px);margin:15px 0}
+p{font-size:14px;line-height:1.75;color:#dfced5}.heart{font-size:54px;color:#f0b5c7;text-shadow:0 0 25px #f0b5c777;animation:pulse 1.6s infinite}
+.dots{position:fixed;top:22px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:5px;color:#a9808d}
+.btn{appearance:none;border:1px solid #c27691;background:#c27691;color:#fff;width:min(340px,92%);padding:16px 20px;border-radius:30px;font-size:13px;font-weight:600;margin-top:18px;box-shadow:0 12px 35px #c2769140}
+.btn:active{transform:scale(.97)}.color-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:24px auto;max-width:330px}
+.color{height:95px;border-radius:20px;border:3px solid transparent}.red{background:linear-gradient(135deg,#ff416c,#ff4b2b)}
+.blue{background:linear-gradient(135deg,#36d1dc,#5b86e5)}.purple{background:linear-gradient(135deg,#8e2de2,#4a00e0)}
+.gold{background:linear-gradient(135deg,#f6d365,#fda085)}.selected{border-color:#fff;box-shadow:0 0 0 3px #ffffff44}
+.answers{display:grid;gap:10px;margin-top:22px}.answer{background:#ffffff0b;border-color:#ffffff20;margin:0}#hint,#colorHint{height:22px;color:#e5a9bb;font-size:12px}
+.cake{position:relative;width:210px;height:175px;margin:20px auto 5px;animation:float 2.8s ease-in-out infinite}
+.plate{position:absolute;bottom:10px;left:0;width:210px;height:18px;border-radius:50%;background:#ead3da}
+.layer{position:absolute;left:25px;width:160px;border-radius:12px;background:#e89aaa}.l1{bottom:28px;height:52px}.l2{bottom:72px;height:43px;background:#f2b7c4}
+.cream{position:absolute;left:25px;bottom:103px;width:160px;height:20px;background:#fff4f5;border-radius:50%}
+.drip{position:absolute;width:16px;height:27px;background:#fff4f5;border-radius:0 0 12px 12px;left:58px;bottom:91px}.drip2{left:120px;height:20px;bottom:97px}
+.candle{position:absolute;bottom:118px;left:98px;width:14px;height:43px;background:#f7d5dd;border-radius:4px}.flame{position:absolute;left:96px;bottom:158px;font-size:27px;animation:flicker .45s infinite alternate}
+.letter{border-top:1px solid #5e3948;border-bottom:1px solid #5e3948;padding:20px 4px;font-family:Georgia,serif;font-size:19px;line-height:1.55;color:#f2dfe5;max-height:52vh;overflow:auto}
+.signature{margin-top:15px;font-family:Georgia,serif;font-size:24px;color:#e3a4b8}#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes pulse{50%{transform:scale(1.12)}}
+@keyframes float{50%{transform:translateY(-7px)}}@keyframes flicker{to{transform:scale(1.12) translateY(-2px);filter:brightness(1.3)}}
+</style></head><body><div id="fx"></div>
+
+<section class="page show" id="p1"><div class="content"><div class="dots">♡ · · ·</div><div class="heart">♥</div>
+<div class="mini">A little surprise for my love</div><h1>Hey,<br>Hyati.</h1>
+<p>I made this little journey just for you.<br>But first… you have to pass a tiny game. 😏</p>
+<button class="btn" onclick="go(2)">Let's play ❤️</button></div></section>
+
+<section class="page" id="p2"><div class="content"><div class="dots">· ♡ · ·</div><div class="mini">Level 1 · Color game</div>
+<h2>Find my color</h2><p>Tap the color that feels the most like <b>love</b>. ❤️</p>
+<div class="color-grid"><button class="color red" onclick="colorTry(this,false)"></button><button class="color blue" onclick="colorTry(this,false)"></button>
+<button class="color purple" onclick="colorTry(this,true)"></button><button class="color gold" onclick="colorTry(this,false)"></button></div>
+<div id="colorHint"></div></div></section>
+
+<section class="page" id="p3"><div class="content"><div class="dots">· · ♡ ·</div><div class="mini">Level 2 · About us</div>
+<h2 id="qtext">A few questions…</h2><p>Choose the answer that feels right ❤️</p><div class="answers" id="answers"></div><div id="hint"></div></div></section>
+
+<section class="page" id="p4"><div class="content"><div class="dots">· · · ♡</div><div class="mini">Final level · Your surprise</div>
+<div class="cake"><div class="flame">🔥</div><div class="candle"></div><div class="cream"></div><div class="drip"></div><div class="drip drip2"></div>
+<div class="layer l2"></div><div class="layer l1"></div><div class="plate"></div></div>
+<h2>Make a wish… 🎂</h2><p>And open your final surprise.</p><button class="btn" onclick="reveal()">Open my birthday letter 💌</button></div></section>
+
+<section class="page" id="p5"><div class="content"><div class="dots">· · · ♡</div>
+<div class="cake" style="transform:scale(.72);margin-top:0"><div class="flame">🔥</div><div class="candle"></div><div class="cream"></div><div class="drip"></div><div class="drip drip2"></div>
+<div class="layer l2"></div><div class="layer l1"></div><div class="plate"></div></div>
+<div class="mini">For the person who means the world to me</div><h1>HAPPY<br>BIRTHDAY</h1>
+<div class="letter">Happy birthday to hyati kol 3am onta b1000 khir ❤️<br><br>
+Kntma lik eam jdid fih najah oth9a9 fih gae dakkchi bghiti. O bghitk teraf bli kanbghik bzaaaaf, owojodak fhyati kayhamni.<br><br>
+Obghit nb9a meak dima onkon meak alhbib dyali. Kol eam onta bikhir, okol eam onta ahsan chakhs fhyatu. Kanbghik bzaaaaf.<br><br>
+<b>Happy birthday I love you baeb ❤️💋</b></div><div class="signature">Forever with you. ♡</div></div></section>
+
+<script>
+const qs=[
+["What is one thing I should never stop doing with you?",["Making you laugh ❤️","Ignoring you 😭","Stealing your food"]],
+["If we could disappear anywhere together, what would I choose?",["Anywhere, as long as it's with you","A boring office 😅","The moon alone"]],
+["What do I want for you this year?",["Happiness, success & everything you dream of","More problems 😂","Nothing"]]];
+let qi=0;
+function go(n){document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));document.getElementById("p"+n).classList.add("show")}
+function colorTry(el,ok){if(!ok){document.getElementById("colorHint").textContent="Not quite… try another one 👀";return}el.classList.add("selected");setTimeout(()=>{qi=0;showQ();go(3)},450)}
+function showQ(){document.getElementById("qtext").textContent=qs[qi][0];let b=document.getElementById("answers");b.innerHTML="";qs[qi][1].forEach((t,i)=>{let x=document.createElement("button");x.className="btn answer";x.textContent=t;x.onclick=()=>answer(i);b.appendChild(x)});document.getElementById("hint").textContent=""}
+function answer(i){if(i!==0){document.getElementById("hint").textContent="Hmm… I think you know the answer ❤️";return}qi++;if(qi<qs.length)showQ();else go(4)}
+function reveal(){go(5);let f=document.getElementById("fx"),c=["♥","✦","♡","🎉","✨","💗"];for(let i=0;i<100;i++){let s=document.createElement("span");s.textContent=c[Math.random()*c.length|0];s.style.cssText="position:fixed;left:50vw;top:48vh;font-size:"+(10+Math.random()*22)+"px;transition:transform 3s ease-out,opacity 3s ease-out";s.style.color=["#f1b3c4","#fff","#d7839d"][Math.random()*3|0];f.appendChild(s);requestAnimationFrame(()=>{s.style.transform="translate("+(Math.random()-.5)*110+"vw,"+(Math.random()-.15)*110+"vh) rotate("+(Math.random()*700)+"deg)";s.style.opacity=0});setTimeout(()=>s.remove(),3200)}}
+</script></body></html>
